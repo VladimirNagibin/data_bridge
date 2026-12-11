@@ -1,0 +1,11 @@
+Миграции Alembic для data_bridge.
+
+Файлы ревизий создаются в каталоге `versions/`:
+
+    uv run alembic revision --autogenerate -m "add users"
+
+Применить миграции:
+
+    uv run alembic upgrade head
+
+В Docker миграции выполняет отдельный сервис `data_bridge-migrations`.

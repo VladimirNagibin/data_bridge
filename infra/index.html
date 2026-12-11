@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>data_bridge — API Gateway</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0f1115;
+            --card: #171a21;
+            --border: #262b36;
+            --text: #e6e8ee;
+            --muted: #9aa3b2;
+            --accent: #4f8cff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: radial-gradient(circle at 20% 0%, #1b2436 0%, var(--bg) 55%);
+            color: var(--text);
+            font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
+
+        .container { width: min(880px, 100%); }
+
+        h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -0.02em; }
+        .lead { margin: 0 0 28px; color: var(--muted); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 18px 20px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--card);
+            color: var(--text);
+            text-decoration: none;
+            transition: border-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .card:hover { border-color: var(--accent); transform: translateY(-1px); }
+        .card strong { font-size: 16px; }
+        .card span { color: var(--muted); font-size: 13px; }
+
+        footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>data_bridge</h1>
+    <p class="lead">
+        Интеграционная платформа: двусторонний обмен данными между Битрикс24,
+        Telegram, WhatsApp, почтой, API и вебхуками.
+    </p>
+
+    <div class="grid">
+        <a class="card" href="/api/openapi">
+            <strong>API (Swagger UI)</strong>
+            <span>OpenAPI-спецификация и ручные запросы</span>
+        </a>
+        <a class="card" href="/api/health/health">
+            <strong>Liveness</strong>
+            <span>Проверка живости приложения</span>
+        </a>
+        <a class="card" href="/api/health/ready">
+            <strong>Readiness</strong>
+            <span>PostgreSQL, Redis, RabbitMQ</span>
+        </a>
+        <a class="card" href="/api/v1/bitrix24/auth/check">
+            <strong>Bitrix24</strong>
+            <span>Статус авторизации портала</span>
+        </a>
+        <a class="card" href="/api/v1/bitrix24/auth/start">
+            <strong>Подключить Bitrix24</strong>
+            <span>OAuth 2.0 авторизация</span>
+        </a>
+        <a class="card" href="/seq/">
+            <strong>Seq</strong>
+            <span>Централизованные логи и трассировка</span>
+        </a>
+    </div>
+
+    <footer>
+        Сквозная трассировка: <code>X-Request-ID</code> связывает события
+        шлюза и приложения.
+    </footer>
+</div>
+</body>
+</html>

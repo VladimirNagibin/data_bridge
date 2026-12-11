@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ project_name or "data_bridge" }} — Bitrix24</title>
+    <link rel="stylesheet" href="/static/css/auth.css">
+</head>
+<body>
+<main class="card">
+    {% if success %}
+        <div class="badge badge--ok">Готово</div>
+        <h1>Bitrix24 подключён</h1>
+        <p>Токены получены и сохранены в зашифрованном виде.</p>
+        {% if portal %}<p class="portal">{{ portal }}</p>{% endif %}
+    {% else %}
+        <div class="badge badge--error">Требуется авторизация</div>
+        <h1>Bitrix24 не подключён</h1>
+        <p>Откройте страницу авторизации, чтобы выдать приложению доступ к порталу.</p>
+        {% if auth_url %}<p><a class="button" href="{{ auth_url }}">Авторизоваться</a></p>{% endif %}
+    {% endif %}
+    <p class="hint"><a href="/api/v1/bitrix24/auth/check">Проверить статус</a></p>
+</main>
+</body>
+</html>

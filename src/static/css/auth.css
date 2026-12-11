@@ -1,0 +1,87 @@
+:root {
+    color-scheme: dark;
+    --bg: #0f1115;
+    --card: #171a21;
+    --border: #262b36;
+    --text: #e6e8ee;
+    --muted: #9aa3b2;
+    --accent: #4f8cff;
+    --ok: #37c98a;
+    --error: #ff6b6b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: radial-gradient(circle at 20% 0%, #1b2436 0%, var(--bg) 55%);
+    color: var(--text);
+    font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.card {
+    width: min(520px, 100%);
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 35%);
+}
+
+.badge {
+    display: inline-block;
+    margin-bottom: 16px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.badge--ok {
+    background: rgb(55 201 138 / 15%);
+    color: var(--ok);
+}
+
+.badge--error {
+    background: rgb(255 107 107 / 15%);
+    color: var(--error);
+}
+
+h1 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+}
+
+p {
+    margin: 0 0 14px;
+    color: var(--muted);
+}
+
+.portal {
+    color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+.button {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.hint a {
+    color: var(--muted);
+    font-size: 13px;
+}

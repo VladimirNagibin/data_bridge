@@ -1,0 +1,63 @@
+# Vector: доставка логов nginx (CLEF + error.log) в Seq.
+# Access-лог уже в CLEF (см. nginx-log-format.conf), error.log оборачивается
+# в минимальное CLEF-событие трансформом.
+
+data_dir: /var/lib/vector
+
+sources:
+  nginx_access:
+    type: file
+    include:
+      - /var/log/nginx/access.clef
+    read_from: beginning
+
+  nginx_error:
+    type: file
+    include:
+      - /var/log/nginx/error.log
+    read_from: beginning
+
+transforms:
+  nginx_error_clef:
+    type: remap
+    inputs:
+      - nginx_error
+    source: |
+      . = {
+        "@t": format_timestamp!(now(), format: "%+"),
+        "@l": "Error",
+        "@mt": "nginx error log",
+        "Application": "gateway",
+        "Logger": "gateway-error",
+        "Message": string!(.message),
+        "SourceHost": string!(.host),
+      }
+
+sinks:
+  seq_access:
+    type: http
+    inputs:
+      - nginx_access
+    uri: "${SEQ_INGEST_URL}"
+    method: post
+    encoding:
+      codec: text
+    framing:
+      method: newline_delimited
+    request:
+      headers:
+        Content-Type: application/vnd.serilog.clef
+
+  seq_errors:
+    type: http
+    inputs:
+      - nginx_error_clef
+    uri: "${SEQ_INGEST_URL}"
+    method: post
+    encoding:
+      codec: json
+    framing:
+      method: newline_delimited
+    request:
+      headers:
+        Content-Type: application/vnd.serilog.clef

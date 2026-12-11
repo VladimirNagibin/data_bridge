@@ -1,0 +1,50 @@
+# Pre-commit: быстрые проверки до коммита.
+# Установка: uv run pre-commit install
+# Ручной прогон: uv run pre-commit run --all-files
+repos:
+  # ----- Общие проверки файлов -----
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1000]
+      - id: end-of-file-fixer
+        exclude: \.(log|bin|png|jpg|jpeg|pdf|svg|lock|clef)$
+      - id: trailing-whitespace
+        exclude: \.(log|bin|png|jpg|jpeg|pdf|svg|lock|clef)$
+      - id: debug-statements
+      - id: detect-private-key
+      - id: mixed-line-ending
+        args: [--fix=lf]
+
+  # ----- Ruff: линтинг и форматирование -----
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.11
+    hooks:
+      - id: ruff
+        args: [--fix, --exit-non-zero-on-fix]
+      - id: ruff-format
+
+  # ----- mypy: проверка типов (через uv, зависимости проекта) -----
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy (uv)
+        entry: uv run mypy src
+        language: system
+        pass_filenames: false
+        types: [python]
+        files: ^src/
+
+  # ----- Безопасность -----
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.8.6
+    hooks:
+      - id: bandit
+        args: ["-c", "pyproject.toml", "-q", "-r", "src"]
+        additional_dependencies: ["bandit[toml]"]
+        pass_filenames: false

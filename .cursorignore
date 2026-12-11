@@ -1,0 +1,9 @@
+.env*
+.vscode
+logs/
+data/
+__pycache__/
+.venv/
+dist/
+*.pyc
+alembic/versions/*.pyc

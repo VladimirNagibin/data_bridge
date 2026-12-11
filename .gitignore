@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ===== data_bridge =====
+# Локальные логи и данные приложения (в Docker — volumes)
+logs/
+data/
+uploads/
+*.clef
+
+# Локальные переопределения compose
+docker-compose.override.local.yml
+
+# Кеш uv (виртуальное окружение уже исключено выше)
+uv.lock.bak
+
