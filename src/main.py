@@ -12,7 +12,7 @@ DI-контейнер Bitrix24).
 
 from __future__ import annotations
 
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
@@ -57,7 +57,7 @@ DOCS_TAGS = [
 
 # ===== Lifespan =====
 @asynccontextmanager
-async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     """
     Управляет жизненным циклом приложения.
 

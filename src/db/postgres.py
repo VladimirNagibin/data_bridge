@@ -42,7 +42,7 @@ from core.logger import logger
 
 
 if TYPE_CHECKING:
-    from collections.abc import AsyncGenerator, AsyncIterator
+    from collections.abc import AsyncGenerator
 
     from sqlalchemy.ext.asyncio import AsyncEngine
 
@@ -283,7 +283,7 @@ db_manager = DatabaseManager(DatabaseConfig())
 
 # ===== Сессии =====
 @asynccontextmanager
-async def get_session() -> AsyncIterator[AsyncSession]:
+async def get_session() -> AsyncGenerator[AsyncSession]:
     """
     Асинхронная сессия SQLAlchemy с управлением транзакцией.
 
